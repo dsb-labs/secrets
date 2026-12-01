@@ -31,10 +31,6 @@ func NotFound(model NotFoundViewModel) templ.Component {
 			}()
 		}
 		ctx = templ.InitializeContext(ctx)
-		templ_7745c5c3_Var1 := templ.GetChildren(ctx)
-		if templ_7745c5c3_Var1 == nil {
-			templ_7745c5c3_Var1 = templ.NopComponent
-		}
 		ctx = templ.ClearChildren(ctx)
 		templ_7745c5c3_Err = layout.Main("Not Found", notFoundContent()).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
@@ -60,10 +56,6 @@ func notFoundContent() templ.Component {
 			}()
 		}
 		ctx = templ.InitializeContext(ctx)
-		templ_7745c5c3_Var2 := templ.GetChildren(ctx)
-		if templ_7745c5c3_Var2 == nil {
-			templ_7745c5c3_Var2 = templ.NopComponent
-		}
 		ctx = templ.ClearChildren(ctx)
 		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"min-h-full flex items-center justify-center px-4 py-12\"><div class=\"text-center\"><p class=\"text-6xl font-bold text-indigo-600 dark:text-indigo-400\">404</p><h1 class=\"mt-4 text-2xl font-bold text-gray-900 dark:text-white\">Page not found</h1><p class=\"mt-2 text-sm text-gray-500 dark:text-gray-400\">The page you&#39;re looking for doesn&#39;t exist.</p><a href=\"/dashboard\" class=\"mt-6 inline-block rounded-lg bg-indigo-600 hover:bg-indigo-700 px-4 py-2 text-sm font-semibold text-white transition-colors\">Go to dashboard</a></div></div>")
 		if templ_7745c5c3_Err != nil {

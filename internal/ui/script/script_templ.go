@@ -24,10 +24,6 @@ func ToggleMobileNav() templ.Component {
 			}()
 		}
 		ctx = templ.InitializeContext(ctx)
-		templ_7745c5c3_Var1 := templ.GetChildren(ctx)
-		if templ_7745c5c3_Var1 == nil {
-			templ_7745c5c3_Var1 = templ.NopComponent
-		}
 		ctx = templ.ClearChildren(ctx)
 		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<script>\n\t\tfunction toggleMobileNav() {\n\t\t\tvar sidebar = document.getElementById('sidebar');\n\t\t\tvar backdrop = document.getElementById('sidebar-backdrop');\n\t\t\tsidebar.classList.toggle('-translate-x-full');\n\t\t\tbackdrop.classList.toggle('hidden');\n\t\t}\n\t\tfunction closeMobileNav() {\n\t\t\tvar sidebar = document.getElementById('sidebar');\n\t\t\tvar backdrop = document.getElementById('sidebar-backdrop');\n\t\t\tsidebar.classList.add('-translate-x-full');\n\t\t\tbackdrop.classList.add('hidden');\n\t\t}\n\t</script>")
 		if templ_7745c5c3_Err != nil {
@@ -54,10 +50,6 @@ func TogglePassword() templ.Component {
 			}()
 		}
 		ctx = templ.InitializeContext(ctx)
-		templ_7745c5c3_Var2 := templ.GetChildren(ctx)
-		if templ_7745c5c3_Var2 == nil {
-			templ_7745c5c3_Var2 = templ.NopComponent
-		}
 		ctx = templ.ClearChildren(ctx)
 		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<script>\n\t\tfunction togglePassword(fieldId, eyeIconId, eyeSlashIconId) {\n\t\t\tvar field = document.getElementById(fieldId);\n\t\t\tvar eyeIcon = document.getElementById(eyeIconId);\n\t\t\tvar eyeSlashIcon = document.getElementById(eyeSlashIconId);\n\t\t\tif (field.type === 'password') {\n\t\t\t\tfield.type = 'text';\n\t\t\t\teyeIcon.style.display = 'none';\n\t\t\t\teyeSlashIcon.style.display = '';\n\t\t\t} else {\n\t\t\t\tfield.type = 'password';\n\t\t\t\teyeIcon.style.display = '';\n\t\t\t\teyeSlashIcon.style.display = 'none';\n\t\t\t}\n\t\t}\n\t</script>")
 		if templ_7745c5c3_Err != nil {
@@ -84,10 +76,6 @@ func ToggleSecretField() templ.Component {
 			}()
 		}
 		ctx = templ.InitializeContext(ctx)
-		templ_7745c5c3_Var3 := templ.GetChildren(ctx)
-		if templ_7745c5c3_Var3 == nil {
-			templ_7745c5c3_Var3 = templ.NopComponent
-		}
 		ctx = templ.ClearChildren(ctx)
 		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<script>\n\t\tfunction toggleSecretField(fieldId, maskedId, eyeIconId, eyeSlashIconId) {\n\t\t\tvar field = document.getElementById(fieldId);\n\t\t\tvar masked = document.getElementById(maskedId);\n\t\t\tvar eyeIcon = document.getElementById(eyeIconId);\n\t\t\tvar eyeSlashIcon = document.getElementById(eyeSlashIconId);\n\t\t\tif (field.style.display === 'none') {\n\t\t\t\tfield.style.display = '';\n\t\t\t\tfield.style.height = 'auto';\n\t\t\t\tfield.style.height = field.scrollHeight + 'px';\n\t\t\t\tmasked.style.display = 'none';\n\t\t\t\teyeIcon.style.display = 'none';\n\t\t\t\teyeSlashIcon.style.display = '';\n\t\t\t} else {\n\t\t\t\tfield.style.display = 'none';\n\t\t\t\tmasked.style.display = '';\n\t\t\t\teyeIcon.style.display = '';\n\t\t\t\teyeSlashIcon.style.display = 'none';\n\t\t\t}\n\t\t}\n\t</script>")
 		if templ_7745c5c3_Err != nil {
@@ -114,10 +102,6 @@ func ShowConfirmDialog() templ.Component {
 			}()
 		}
 		ctx = templ.InitializeContext(ctx)
-		templ_7745c5c3_Var4 := templ.GetChildren(ctx)
-		if templ_7745c5c3_Var4 == nil {
-			templ_7745c5c3_Var4 = templ.NopComponent
-		}
 		ctx = templ.ClearChildren(ctx)
 		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<script>\n\t\tfunction showConfirmDialog(id) {\n\t\t\tdocument.getElementById(id).showModal();\n\t\t}\n\t</script>")
 		if templ_7745c5c3_Err != nil {
@@ -144,10 +128,6 @@ func CopyToClipboard() templ.Component {
 			}()
 		}
 		ctx = templ.InitializeContext(ctx)
-		templ_7745c5c3_Var5 := templ.GetChildren(ctx)
-		if templ_7745c5c3_Var5 == nil {
-			templ_7745c5c3_Var5 = templ.NopComponent
-		}
 		ctx = templ.ClearChildren(ctx)
 		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<script>\n\t\tfunction copyToClipboard(fieldId, copyIconId, checkIconId) {\n\t\t\tvar value = document.getElementById(fieldId).value;\n\t\t\tvar copyIcon = document.getElementById(copyIconId);\n\t\t\tvar checkIcon = document.getElementById(checkIconId);\n\t\t\tnavigator.clipboard.writeText(value).then(function() {\n\t\t\t\tcopyIcon.style.display = 'none';\n\t\t\t\tcheckIcon.style.display = '';\n\t\t\t\tsetTimeout(function() {\n\t\t\t\t\tcopyIcon.style.display = '';\n\t\t\t\t\tcheckIcon.style.display = 'none';\n\t\t\t\t}, 2000);\n\t\t\t});\n\t\t}\n\t</script>")
 		if templ_7745c5c3_Err != nil {
