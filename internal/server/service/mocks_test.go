@@ -17,10 +17,19 @@ func NewMockRepositoryProvider[T any](t interface {
 	mock.TestingT
 	Cleanup(func())
 }) *MockRepositoryProvider[T] {
+	if helper, ok := t.(interface{ Helper() }); ok {
+		helper.Helper()
+	}
+
 	mock := &MockRepositoryProvider[T]{}
 	mock.Mock.Test(t)
 
-	t.Cleanup(func() { mock.AssertExpectations(t) })
+	t.Cleanup(func() {
+		if helper, ok := t.(interface{ Helper() }); ok {
+			helper.Helper()
+		}
+		mock.AssertExpectations(t)
+	})
 
 	return mock
 }
@@ -73,7 +82,7 @@ type MockRepositoryProvider_For_Call[T any] struct {
 
 // For is a helper method to define mock.On call
 //   - uUID uuid.UUID
-func (_e *MockRepositoryProvider_Expecter[T]) For(uUID interface{}) *MockRepositoryProvider_For_Call[T] {
+func (_e *MockRepositoryProvider_Expecter[T]) For(uUID any) *MockRepositoryProvider_For_Call[T] {
 	return &MockRepositoryProvider_For_Call[T]{Call: _e.mock.On("For", uUID)}
 }
 
@@ -106,10 +115,19 @@ func NewMockDatabaseManager(t interface {
 	mock.TestingT
 	Cleanup(func())
 }) *MockDatabaseManager {
+	if helper, ok := t.(interface{ Helper() }); ok {
+		helper.Helper()
+	}
+
 	mock := &MockDatabaseManager{}
 	mock.Mock.Test(t)
 
-	t.Cleanup(func() { mock.AssertExpectations(t) })
+	t.Cleanup(func() {
+		if helper, ok := t.(interface{ Helper() }); ok {
+			helper.Helper()
+		}
+		mock.AssertExpectations(t)
+	})
 
 	return mock
 }
@@ -152,7 +170,7 @@ type MockDatabaseManager_Create_Call struct {
 // Create is a helper method to define mock.On call
 //   - accountID uuid.UUID
 //   - key []byte
-func (_e *MockDatabaseManager_Expecter) Create(accountID interface{}, key interface{}) *MockDatabaseManager_Create_Call {
+func (_e *MockDatabaseManager_Expecter) Create(accountID any, key any) *MockDatabaseManager_Create_Call {
 	return &MockDatabaseManager_Create_Call{Call: _e.mock.On("Create", accountID, key)}
 }
 
@@ -208,7 +226,7 @@ type MockDatabaseManager_Delete_Call struct {
 
 // Delete is a helper method to define mock.On call
 //   - accountID uuid.UUID
-func (_e *MockDatabaseManager_Expecter) Delete(accountID interface{}) *MockDatabaseManager_Delete_Call {
+func (_e *MockDatabaseManager_Expecter) Delete(accountID any) *MockDatabaseManager_Delete_Call {
 	return &MockDatabaseManager_Delete_Call{Call: _e.mock.On("Delete", accountID)}
 }
 
@@ -259,7 +277,7 @@ type MockDatabaseManager_Lock_Call struct {
 
 // Lock is a helper method to define mock.On call
 //   - accountID uuid.UUID
-func (_e *MockDatabaseManager_Expecter) Lock(accountID interface{}) *MockDatabaseManager_Lock_Call {
+func (_e *MockDatabaseManager_Expecter) Lock(accountID any) *MockDatabaseManager_Lock_Call {
 	return &MockDatabaseManager_Lock_Call{Call: _e.mock.On("Lock", accountID)}
 }
 
@@ -312,7 +330,7 @@ type MockDatabaseManager_RotateKey_Call struct {
 //   - accountID uuid.UUID
 //   - oldKey []byte
 //   - newKey []byte
-func (_e *MockDatabaseManager_Expecter) RotateKey(accountID interface{}, oldKey interface{}, newKey interface{}) *MockDatabaseManager_RotateKey_Call {
+func (_e *MockDatabaseManager_Expecter) RotateKey(accountID any, oldKey any, newKey any) *MockDatabaseManager_RotateKey_Call {
 	return &MockDatabaseManager_RotateKey_Call{Call: _e.mock.On("RotateKey", accountID, oldKey, newKey)}
 }
 
@@ -374,7 +392,7 @@ type MockDatabaseManager_Unlock_Call struct {
 // Unlock is a helper method to define mock.On call
 //   - accountID uuid.UUID
 //   - key []byte
-func (_e *MockDatabaseManager_Expecter) Unlock(accountID interface{}, key interface{}) *MockDatabaseManager_Unlock_Call {
+func (_e *MockDatabaseManager_Expecter) Unlock(accountID any, key any) *MockDatabaseManager_Unlock_Call {
 	return &MockDatabaseManager_Unlock_Call{Call: _e.mock.On("Unlock", accountID, key)}
 }
 
@@ -412,10 +430,19 @@ func NewMockAccountRepository(t interface {
 	mock.TestingT
 	Cleanup(func())
 }) *MockAccountRepository {
+	if helper, ok := t.(interface{ Helper() }); ok {
+		helper.Helper()
+	}
+
 	mock := &MockAccountRepository{}
 	mock.Mock.Test(t)
 
-	t.Cleanup(func() { mock.AssertExpectations(t) })
+	t.Cleanup(func() {
+		if helper, ok := t.(interface{ Helper() }); ok {
+			helper.Helper()
+		}
+		mock.AssertExpectations(t)
+	})
 
 	return mock
 }
@@ -457,7 +484,7 @@ type MockAccountRepository_Create_Call struct {
 
 // Create is a helper method to define mock.On call
 //   - account database.Account
-func (_e *MockAccountRepository_Expecter) Create(account interface{}) *MockAccountRepository_Create_Call {
+func (_e *MockAccountRepository_Expecter) Create(account any) *MockAccountRepository_Create_Call {
 	return &MockAccountRepository_Create_Call{Call: _e.mock.On("Create", account)}
 }
 
@@ -508,7 +535,7 @@ type MockAccountRepository_Delete_Call struct {
 
 // Delete is a helper method to define mock.On call
 //   - uUID uuid.UUID
-func (_e *MockAccountRepository_Expecter) Delete(uUID interface{}) *MockAccountRepository_Delete_Call {
+func (_e *MockAccountRepository_Expecter) Delete(uUID any) *MockAccountRepository_Delete_Call {
 	return &MockAccountRepository_Delete_Call{Call: _e.mock.On("Delete", uUID)}
 }
 
@@ -568,7 +595,7 @@ type MockAccountRepository_FindByEmail_Call struct {
 
 // FindByEmail is a helper method to define mock.On call
 //   - s string
-func (_e *MockAccountRepository_Expecter) FindByEmail(s interface{}) *MockAccountRepository_FindByEmail_Call {
+func (_e *MockAccountRepository_Expecter) FindByEmail(s any) *MockAccountRepository_FindByEmail_Call {
 	return &MockAccountRepository_FindByEmail_Call{Call: _e.mock.On("FindByEmail", s)}
 }
 
@@ -628,7 +655,7 @@ type MockAccountRepository_FindByID_Call struct {
 
 // FindByID is a helper method to define mock.On call
 //   - uUID uuid.UUID
-func (_e *MockAccountRepository_Expecter) FindByID(uUID interface{}) *MockAccountRepository_FindByID_Call {
+func (_e *MockAccountRepository_Expecter) FindByID(uUID any) *MockAccountRepository_FindByID_Call {
 	return &MockAccountRepository_FindByID_Call{Call: _e.mock.On("FindByID", uUID)}
 }
 
@@ -679,7 +706,7 @@ type MockAccountRepository_Update_Call struct {
 
 // Update is a helper method to define mock.On call
 //   - account database.Account
-func (_e *MockAccountRepository_Expecter) Update(account interface{}) *MockAccountRepository_Update_Call {
+func (_e *MockAccountRepository_Expecter) Update(account any) *MockAccountRepository_Update_Call {
 	return &MockAccountRepository_Update_Call{Call: _e.mock.On("Update", account)}
 }
 
@@ -712,10 +739,19 @@ func NewMockTokenGenerator(t interface {
 	mock.TestingT
 	Cleanup(func())
 }) *MockTokenGenerator {
+	if helper, ok := t.(interface{ Helper() }); ok {
+		helper.Helper()
+	}
+
 	mock := &MockTokenGenerator{}
 	mock.Mock.Test(t)
 
-	t.Cleanup(func() { mock.AssertExpectations(t) })
+	t.Cleanup(func() {
+		if helper, ok := t.(interface{ Helper() }); ok {
+			helper.Helper()
+		}
+		mock.AssertExpectations(t)
+	})
 
 	return mock
 }
@@ -766,7 +802,7 @@ type MockTokenGenerator_Generate_Call struct {
 
 // Generate is a helper method to define mock.On call
 //   - uUID uuid.UUID
-func (_e *MockTokenGenerator_Expecter) Generate(uUID interface{}) *MockTokenGenerator_Generate_Call {
+func (_e *MockTokenGenerator_Expecter) Generate(uUID any) *MockTokenGenerator_Generate_Call {
 	return &MockTokenGenerator_Generate_Call{Call: _e.mock.On("Generate", uUID)}
 }
 
@@ -799,10 +835,19 @@ func NewMockCardRepository(t interface {
 	mock.TestingT
 	Cleanup(func())
 }) *MockCardRepository {
+	if helper, ok := t.(interface{ Helper() }); ok {
+		helper.Helper()
+	}
+
 	mock := &MockCardRepository{}
 	mock.Mock.Test(t)
 
-	t.Cleanup(func() { mock.AssertExpectations(t) })
+	t.Cleanup(func() {
+		if helper, ok := t.(interface{ Helper() }); ok {
+			helper.Helper()
+		}
+		mock.AssertExpectations(t)
+	})
 
 	return mock
 }
@@ -844,7 +889,7 @@ type MockCardRepository_Create_Call struct {
 
 // Create is a helper method to define mock.On call
 //   - card database.Card
-func (_e *MockCardRepository_Expecter) Create(card interface{}) *MockCardRepository_Create_Call {
+func (_e *MockCardRepository_Expecter) Create(card any) *MockCardRepository_Create_Call {
 	return &MockCardRepository_Create_Call{Call: _e.mock.On("Create", card)}
 }
 
@@ -895,7 +940,7 @@ type MockCardRepository_Delete_Call struct {
 
 // Delete is a helper method to define mock.On call
 //   - uUID uuid.UUID
-func (_e *MockCardRepository_Expecter) Delete(uUID interface{}) *MockCardRepository_Delete_Call {
+func (_e *MockCardRepository_Expecter) Delete(uUID any) *MockCardRepository_Delete_Call {
 	return &MockCardRepository_Delete_Call{Call: _e.mock.On("Delete", uUID)}
 }
 
@@ -955,7 +1000,7 @@ type MockCardRepository_Get_Call struct {
 
 // Get is a helper method to define mock.On call
 //   - uUID uuid.UUID
-func (_e *MockCardRepository_Expecter) Get(uUID interface{}) *MockCardRepository_Get_Call {
+func (_e *MockCardRepository_Expecter) Get(uUID any) *MockCardRepository_Get_Call {
 	return &MockCardRepository_Get_Call{Call: _e.mock.On("Get", uUID)}
 }
 
@@ -1043,10 +1088,19 @@ func NewMockLoginRepository(t interface {
 	mock.TestingT
 	Cleanup(func())
 }) *MockLoginRepository {
+	if helper, ok := t.(interface{ Helper() }); ok {
+		helper.Helper()
+	}
+
 	mock := &MockLoginRepository{}
 	mock.Mock.Test(t)
 
-	t.Cleanup(func() { mock.AssertExpectations(t) })
+	t.Cleanup(func() {
+		if helper, ok := t.(interface{ Helper() }); ok {
+			helper.Helper()
+		}
+		mock.AssertExpectations(t)
+	})
 
 	return mock
 }
@@ -1088,7 +1142,7 @@ type MockLoginRepository_Create_Call struct {
 
 // Create is a helper method to define mock.On call
 //   - login database.Login
-func (_e *MockLoginRepository_Expecter) Create(login interface{}) *MockLoginRepository_Create_Call {
+func (_e *MockLoginRepository_Expecter) Create(login any) *MockLoginRepository_Create_Call {
 	return &MockLoginRepository_Create_Call{Call: _e.mock.On("Create", login)}
 }
 
@@ -1139,7 +1193,7 @@ type MockLoginRepository_Delete_Call struct {
 
 // Delete is a helper method to define mock.On call
 //   - uUID uuid.UUID
-func (_e *MockLoginRepository_Expecter) Delete(uUID interface{}) *MockLoginRepository_Delete_Call {
+func (_e *MockLoginRepository_Expecter) Delete(uUID any) *MockLoginRepository_Delete_Call {
 	return &MockLoginRepository_Delete_Call{Call: _e.mock.On("Delete", uUID)}
 }
 
@@ -1199,7 +1253,7 @@ type MockLoginRepository_Get_Call struct {
 
 // Get is a helper method to define mock.On call
 //   - uUID uuid.UUID
-func (_e *MockLoginRepository_Expecter) Get(uUID interface{}) *MockLoginRepository_Get_Call {
+func (_e *MockLoginRepository_Expecter) Get(uUID any) *MockLoginRepository_Get_Call {
 	return &MockLoginRepository_Get_Call{Call: _e.mock.On("Get", uUID)}
 }
 
@@ -1287,10 +1341,19 @@ func NewMockNoteRepository(t interface {
 	mock.TestingT
 	Cleanup(func())
 }) *MockNoteRepository {
+	if helper, ok := t.(interface{ Helper() }); ok {
+		helper.Helper()
+	}
+
 	mock := &MockNoteRepository{}
 	mock.Mock.Test(t)
 
-	t.Cleanup(func() { mock.AssertExpectations(t) })
+	t.Cleanup(func() {
+		if helper, ok := t.(interface{ Helper() }); ok {
+			helper.Helper()
+		}
+		mock.AssertExpectations(t)
+	})
 
 	return mock
 }
@@ -1332,7 +1395,7 @@ type MockNoteRepository_Create_Call struct {
 
 // Create is a helper method to define mock.On call
 //   - note database.Note
-func (_e *MockNoteRepository_Expecter) Create(note interface{}) *MockNoteRepository_Create_Call {
+func (_e *MockNoteRepository_Expecter) Create(note any) *MockNoteRepository_Create_Call {
 	return &MockNoteRepository_Create_Call{Call: _e.mock.On("Create", note)}
 }
 
@@ -1383,7 +1446,7 @@ type MockNoteRepository_Delete_Call struct {
 
 // Delete is a helper method to define mock.On call
 //   - uUID uuid.UUID
-func (_e *MockNoteRepository_Expecter) Delete(uUID interface{}) *MockNoteRepository_Delete_Call {
+func (_e *MockNoteRepository_Expecter) Delete(uUID any) *MockNoteRepository_Delete_Call {
 	return &MockNoteRepository_Delete_Call{Call: _e.mock.On("Delete", uUID)}
 }
 
@@ -1443,7 +1506,7 @@ type MockNoteRepository_Get_Call struct {
 
 // Get is a helper method to define mock.On call
 //   - uUID uuid.UUID
-func (_e *MockNoteRepository_Expecter) Get(uUID interface{}) *MockNoteRepository_Get_Call {
+func (_e *MockNoteRepository_Expecter) Get(uUID any) *MockNoteRepository_Get_Call {
 	return &MockNoteRepository_Get_Call{Call: _e.mock.On("Get", uUID)}
 }
 

@@ -18,10 +18,19 @@ func NewMockValidatable(t interface {
 	mock.TestingT
 	Cleanup(func())
 }) *MockValidatable {
+	if helper, ok := t.(interface{ Helper() }); ok {
+		helper.Helper()
+	}
+
 	mock := &MockValidatable{}
 	mock.Mock.Test(t)
 
-	t.Cleanup(func() { mock.AssertExpectations(t) })
+	t.Cleanup(func() {
+		if helper, ok := t.(interface{ Helper() }); ok {
+			helper.Helper()
+		}
+		mock.AssertExpectations(t)
+	})
 
 	return mock
 }
@@ -89,10 +98,19 @@ func NewMockAccountService(t interface {
 	mock.TestingT
 	Cleanup(func())
 }) *MockAccountService {
+	if helper, ok := t.(interface{ Helper() }); ok {
+		helper.Helper()
+	}
+
 	mock := &MockAccountService{}
 	mock.Mock.Test(t)
 
-	t.Cleanup(func() { mock.AssertExpectations(t) })
+	t.Cleanup(func() {
+		if helper, ok := t.(interface{ Helper() }); ok {
+			helper.Helper()
+		}
+		mock.AssertExpectations(t)
+	})
 
 	return mock
 }
@@ -147,7 +165,7 @@ type MockAccountService_ChangePassword_Call struct {
 //   - id uuid.UUID
 //   - oldPassword string
 //   - newPassword string
-func (_e *MockAccountService_Expecter) ChangePassword(id interface{}, oldPassword interface{}, newPassword interface{}) *MockAccountService_ChangePassword_Call {
+func (_e *MockAccountService_Expecter) ChangePassword(id any, oldPassword any, newPassword any) *MockAccountService_ChangePassword_Call {
 	return &MockAccountService_ChangePassword_Call{Call: _e.mock.On("ChangePassword", id, oldPassword, newPassword)}
 }
 
@@ -219,7 +237,7 @@ type MockAccountService_Create_Call struct {
 
 // Create is a helper method to define mock.On call
 //   - account service.Account
-func (_e *MockAccountService_Expecter) Create(account interface{}) *MockAccountService_Create_Call {
+func (_e *MockAccountService_Expecter) Create(account any) *MockAccountService_Create_Call {
 	return &MockAccountService_Create_Call{Call: _e.mock.On("Create", account)}
 }
 
@@ -270,7 +288,7 @@ type MockAccountService_Delete_Call struct {
 
 // Delete is a helper method to define mock.On call
 //   - id uuid.UUID
-func (_e *MockAccountService_Expecter) Delete(id interface{}) *MockAccountService_Delete_Call {
+func (_e *MockAccountService_Expecter) Delete(id any) *MockAccountService_Delete_Call {
 	return &MockAccountService_Delete_Call{Call: _e.mock.On("Delete", id)}
 }
 
@@ -330,7 +348,7 @@ type MockAccountService_Get_Call struct {
 
 // Get is a helper method to define mock.On call
 //   - id uuid.UUID
-func (_e *MockAccountService_Expecter) Get(id interface{}) *MockAccountService_Get_Call {
+func (_e *MockAccountService_Expecter) Get(id any) *MockAccountService_Get_Call {
 	return &MockAccountService_Get_Call{Call: _e.mock.On("Get", id)}
 }
 
@@ -394,7 +412,7 @@ type MockAccountService_Restore_Call struct {
 //   - email string
 //   - restoreKey []byte
 //   - newPassword string
-func (_e *MockAccountService_Expecter) Restore(email interface{}, restoreKey interface{}, newPassword interface{}) *MockAccountService_Restore_Call {
+func (_e *MockAccountService_Expecter) Restore(email any, restoreKey any, newPassword any) *MockAccountService_Restore_Call {
 	return &MockAccountService_Restore_Call{Call: _e.mock.On("Restore", email, restoreKey, newPassword)}
 }
 
@@ -437,10 +455,19 @@ func NewMockAuthService(t interface {
 	mock.TestingT
 	Cleanup(func())
 }) *MockAuthService {
+	if helper, ok := t.(interface{ Helper() }); ok {
+		helper.Helper()
+	}
+
 	mock := &MockAuthService{}
 	mock.Mock.Test(t)
 
-	t.Cleanup(func() { mock.AssertExpectations(t) })
+	t.Cleanup(func() {
+		if helper, ok := t.(interface{ Helper() }); ok {
+			helper.Helper()
+		}
+		mock.AssertExpectations(t)
+	})
 
 	return mock
 }
@@ -492,7 +519,7 @@ type MockAuthService_Login_Call struct {
 // Login is a helper method to define mock.On call
 //   - email string
 //   - password string
-func (_e *MockAuthService_Expecter) Login(email interface{}, password interface{}) *MockAuthService_Login_Call {
+func (_e *MockAuthService_Expecter) Login(email any, password any) *MockAuthService_Login_Call {
 	return &MockAuthService_Login_Call{Call: _e.mock.On("Login", email, password)}
 }
 
@@ -548,7 +575,7 @@ type MockAuthService_Logout_Call struct {
 
 // Logout is a helper method to define mock.On call
 //   - id uuid.UUID
-func (_e *MockAuthService_Expecter) Logout(id interface{}) *MockAuthService_Logout_Call {
+func (_e *MockAuthService_Expecter) Logout(id any) *MockAuthService_Logout_Call {
 	return &MockAuthService_Logout_Call{Call: _e.mock.On("Logout", id)}
 }
 
@@ -581,10 +608,19 @@ func NewMockCardService(t interface {
 	mock.TestingT
 	Cleanup(func())
 }) *MockCardService {
+	if helper, ok := t.(interface{ Helper() }); ok {
+		helper.Helper()
+	}
+
 	mock := &MockCardService{}
 	mock.Mock.Test(t)
 
-	t.Cleanup(func() { mock.AssertExpectations(t) })
+	t.Cleanup(func() {
+		if helper, ok := t.(interface{ Helper() }); ok {
+			helper.Helper()
+		}
+		mock.AssertExpectations(t)
+	})
 
 	return mock
 }
@@ -627,7 +663,7 @@ type MockCardService_Create_Call struct {
 // Create is a helper method to define mock.On call
 //   - accountID uuid.UUID
 //   - card service.Card
-func (_e *MockCardService_Expecter) Create(accountID interface{}, card interface{}) *MockCardService_Create_Call {
+func (_e *MockCardService_Expecter) Create(accountID any, card any) *MockCardService_Create_Call {
 	return &MockCardService_Create_Call{Call: _e.mock.On("Create", accountID, card)}
 }
 
@@ -684,7 +720,7 @@ type MockCardService_Delete_Call struct {
 // Delete is a helper method to define mock.On call
 //   - accountID uuid.UUID
 //   - cardID uuid.UUID
-func (_e *MockCardService_Expecter) Delete(accountID interface{}, cardID interface{}) *MockCardService_Delete_Call {
+func (_e *MockCardService_Expecter) Delete(accountID any, cardID any) *MockCardService_Delete_Call {
 	return &MockCardService_Delete_Call{Call: _e.mock.On("Delete", accountID, cardID)}
 }
 
@@ -750,7 +786,7 @@ type MockCardService_Get_Call struct {
 // Get is a helper method to define mock.On call
 //   - accountID uuid.UUID
 //   - cardID uuid.UUID
-func (_e *MockCardService_Expecter) Get(accountID interface{}, cardID interface{}) *MockCardService_Get_Call {
+func (_e *MockCardService_Expecter) Get(accountID any, cardID any) *MockCardService_Get_Call {
 	return &MockCardService_Get_Call{Call: _e.mock.On("Get", accountID, cardID)}
 }
 
@@ -824,9 +860,9 @@ type MockCardService_List_Call struct {
 // List is a helper method to define mock.On call
 //   - accountID uuid.UUID
 //   - filters ...filter.Filter[service.Card]
-func (_e *MockCardService_Expecter) List(accountID interface{}, filters ...interface{}) *MockCardService_List_Call {
+func (_e *MockCardService_Expecter) List(accountID any, filters ...any) *MockCardService_List_Call {
 	return &MockCardService_List_Call{Call: _e.mock.On("List",
-		append([]interface{}{accountID}, filters...)...)}
+		append([]any{accountID}, filters...)...)}
 }
 
 func (_c *MockCardService_List_Call) Run(run func(accountID uuid.UUID, filters ...filter.Filter[service.Card])) *MockCardService_List_Call {
@@ -865,10 +901,19 @@ func NewMockLoginService(t interface {
 	mock.TestingT
 	Cleanup(func())
 }) *MockLoginService {
+	if helper, ok := t.(interface{ Helper() }); ok {
+		helper.Helper()
+	}
+
 	mock := &MockLoginService{}
 	mock.Mock.Test(t)
 
-	t.Cleanup(func() { mock.AssertExpectations(t) })
+	t.Cleanup(func() {
+		if helper, ok := t.(interface{ Helper() }); ok {
+			helper.Helper()
+		}
+		mock.AssertExpectations(t)
+	})
 
 	return mock
 }
@@ -911,7 +956,7 @@ type MockLoginService_Create_Call struct {
 // Create is a helper method to define mock.On call
 //   - accountID uuid.UUID
 //   - login service.Login
-func (_e *MockLoginService_Expecter) Create(accountID interface{}, login interface{}) *MockLoginService_Create_Call {
+func (_e *MockLoginService_Expecter) Create(accountID any, login any) *MockLoginService_Create_Call {
 	return &MockLoginService_Create_Call{Call: _e.mock.On("Create", accountID, login)}
 }
 
@@ -968,7 +1013,7 @@ type MockLoginService_Delete_Call struct {
 // Delete is a helper method to define mock.On call
 //   - accountID uuid.UUID
 //   - loginID uuid.UUID
-func (_e *MockLoginService_Expecter) Delete(accountID interface{}, loginID interface{}) *MockLoginService_Delete_Call {
+func (_e *MockLoginService_Expecter) Delete(accountID any, loginID any) *MockLoginService_Delete_Call {
 	return &MockLoginService_Delete_Call{Call: _e.mock.On("Delete", accountID, loginID)}
 }
 
@@ -1034,7 +1079,7 @@ type MockLoginService_Get_Call struct {
 // Get is a helper method to define mock.On call
 //   - accountID uuid.UUID
 //   - loginID uuid.UUID
-func (_e *MockLoginService_Expecter) Get(accountID interface{}, loginID interface{}) *MockLoginService_Get_Call {
+func (_e *MockLoginService_Expecter) Get(accountID any, loginID any) *MockLoginService_Get_Call {
 	return &MockLoginService_Get_Call{Call: _e.mock.On("Get", accountID, loginID)}
 }
 
@@ -1108,9 +1153,9 @@ type MockLoginService_List_Call struct {
 // List is a helper method to define mock.On call
 //   - accountID uuid.UUID
 //   - filters ...filter.Filter[service.Login]
-func (_e *MockLoginService_Expecter) List(accountID interface{}, filters ...interface{}) *MockLoginService_List_Call {
+func (_e *MockLoginService_Expecter) List(accountID any, filters ...any) *MockLoginService_List_Call {
 	return &MockLoginService_List_Call{Call: _e.mock.On("List",
-		append([]interface{}{accountID}, filters...)...)}
+		append([]any{accountID}, filters...)...)}
 }
 
 func (_c *MockLoginService_List_Call) Run(run func(accountID uuid.UUID, filters ...filter.Filter[service.Login])) *MockLoginService_List_Call {
@@ -1149,10 +1194,19 @@ func NewMockNoteService(t interface {
 	mock.TestingT
 	Cleanup(func())
 }) *MockNoteService {
+	if helper, ok := t.(interface{ Helper() }); ok {
+		helper.Helper()
+	}
+
 	mock := &MockNoteService{}
 	mock.Mock.Test(t)
 
-	t.Cleanup(func() { mock.AssertExpectations(t) })
+	t.Cleanup(func() {
+		if helper, ok := t.(interface{ Helper() }); ok {
+			helper.Helper()
+		}
+		mock.AssertExpectations(t)
+	})
 
 	return mock
 }
@@ -1195,7 +1249,7 @@ type MockNoteService_Create_Call struct {
 // Create is a helper method to define mock.On call
 //   - accountID uuid.UUID
 //   - note service.Note
-func (_e *MockNoteService_Expecter) Create(accountID interface{}, note interface{}) *MockNoteService_Create_Call {
+func (_e *MockNoteService_Expecter) Create(accountID any, note any) *MockNoteService_Create_Call {
 	return &MockNoteService_Create_Call{Call: _e.mock.On("Create", accountID, note)}
 }
 
@@ -1252,7 +1306,7 @@ type MockNoteService_Delete_Call struct {
 // Delete is a helper method to define mock.On call
 //   - accountID uuid.UUID
 //   - noteID uuid.UUID
-func (_e *MockNoteService_Expecter) Delete(accountID interface{}, noteID interface{}) *MockNoteService_Delete_Call {
+func (_e *MockNoteService_Expecter) Delete(accountID any, noteID any) *MockNoteService_Delete_Call {
 	return &MockNoteService_Delete_Call{Call: _e.mock.On("Delete", accountID, noteID)}
 }
 
@@ -1318,7 +1372,7 @@ type MockNoteService_Get_Call struct {
 // Get is a helper method to define mock.On call
 //   - accountID uuid.UUID
 //   - noteID uuid.UUID
-func (_e *MockNoteService_Expecter) Get(accountID interface{}, noteID interface{}) *MockNoteService_Get_Call {
+func (_e *MockNoteService_Expecter) Get(accountID any, noteID any) *MockNoteService_Get_Call {
 	return &MockNoteService_Get_Call{Call: _e.mock.On("Get", accountID, noteID)}
 }
 
@@ -1392,9 +1446,9 @@ type MockNoteService_List_Call struct {
 // List is a helper method to define mock.On call
 //   - accountID uuid.UUID
 //   - filters ...filter.Filter[service.Note]
-func (_e *MockNoteService_Expecter) List(accountID interface{}, filters ...interface{}) *MockNoteService_List_Call {
+func (_e *MockNoteService_Expecter) List(accountID any, filters ...any) *MockNoteService_List_Call {
 	return &MockNoteService_List_Call{Call: _e.mock.On("List",
-		append([]interface{}{accountID}, filters...)...)}
+		append([]any{accountID}, filters...)...)}
 }
 
 func (_c *MockNoteService_List_Call) Run(run func(accountID uuid.UUID, filters ...filter.Filter[service.Note])) *MockNoteService_List_Call {
@@ -1433,10 +1487,19 @@ func NewMockToolService(t interface {
 	mock.TestingT
 	Cleanup(func())
 }) *MockToolService {
+	if helper, ok := t.(interface{ Helper() }); ok {
+		helper.Helper()
+	}
+
 	mock := &MockToolService{}
 	mock.Mock.Test(t)
 
-	t.Cleanup(func() { mock.AssertExpectations(t) })
+	t.Cleanup(func() {
+		if helper, ok := t.(interface{ Helper() }); ok {
+			helper.Helper()
+		}
+		mock.AssertExpectations(t)
+	})
 
 	return mock
 }
@@ -1487,7 +1550,7 @@ type MockToolService_Export_Call struct {
 
 // Export is a helper method to define mock.On call
 //   - accountID uuid.UUID
-func (_e *MockToolService_Expecter) Export(accountID interface{}) *MockToolService_Export_Call {
+func (_e *MockToolService_Expecter) Export(accountID any) *MockToolService_Export_Call {
 	return &MockToolService_Export_Call{Call: _e.mock.On("Export", accountID)}
 }
 
